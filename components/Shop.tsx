@@ -40,11 +40,11 @@ const Shop = ({ categories, brands }: Props) => {
         maxPrice = max;
       }
       const query = `
-      *[_type == 'product' 
-        && (!defined($selectedCategory) || references(*[_type == "category" && slug.current == $selectedCategory]._id))
-        && (!defined($selectedBrand) || references(*[_type == "brand" && slug.current == $selectedBrand]._id))
+      *[_type == 'product'
+        && ($selectedCategory == null || $selectedCategory in categories[]->slug.current)
+        && ($selectedBrand == null || brand->slug.current == $selectedBrand)
         && price >= $minPrice && price <= $maxPrice
-      ] 
+      ]
       | order(name asc) {
         ...,"categories": categories[]->title
       }

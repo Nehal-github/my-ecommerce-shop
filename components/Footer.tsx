@@ -18,8 +18,8 @@ const Footer = () => {
           <div className="space-y-4">
             <Logo />
             <SubText>
-              Discover curated furniture collections at Shopcartyt, blending
-              style and comfort to elevate your living spaces.
+              Discover the latest gadgets and electronics at Voltix — your
+              one-stop destination for premium tech at great prices.
             </SubText>
             <SocialMedia
               className="text-darkColor/60"

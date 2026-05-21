@@ -27,6 +27,7 @@ import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import useStore from "@/store";
 import { useAuth, useUser } from "@clerk/nextjs";
+import AddAddressDialog from "@/components/AddAddressDialog";
 import { ShoppingBag, Trash } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -49,10 +50,12 @@ const CartPage = () => {
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
 
   const fetchAddresses = async () => {
+    const email = user?.emailAddresses[0]?.emailAddress;
+    if (!email) return;
     setLoading(true);
     try {
-      const query = `*[_type=="address"] | order(publishedAt desc)`;
-      const data = await client.fetch(query);
+      const query = `*[_type=="address" && email == $email] | order(createdAt desc)`;
+      const data = await client.fetch(query, { email });
       setAddresses(data);
       const defaultAddress = data.find((addr: Address) => addr.default);
       if (defaultAddress) {
@@ -67,8 +70,8 @@ const CartPage = () => {
     }
   };
   useEffect(() => {
-    fetchAddresses();
-  }, []);
+    if (user) fetchAddresses();
+  }, [user]);
   const handleResetCart = () => {
     const confirmed = window.confirm(
       "Are you sure you want to reset your cart?"
@@ -241,17 +244,15 @@ const CartPage = () => {
                         </Button>
                       </div>
                     </div>
-                    {addresses && (
-                      <div className="bg-white rounded-md mt-5">
-                        <Card>
-                          <CardHeader>
-                            <CardTitle>Delivery Address</CardTitle>
-                          </CardHeader>
-                          <CardContent>
+                    <div className="bg-white rounded-md mt-5">
+                      <Card>
+                        <CardHeader>
+                          <CardTitle>Delivery Address</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          {addresses && addresses.length > 0 ? (
                             <RadioGroup
-                              defaultValue={addresses
-                                ?.find((addr) => addr.default)
-                                ?._id.toString()}
+                              value={selectedAddress?._id?.toString() ?? ""}
                             >
                               {addresses?.map((address) => (
                                 <div
@@ -264,7 +265,7 @@ const CartPage = () => {
                                   />
                                   <Label
                                     htmlFor={`address-${address?._id}`}
-                                    className="grid gap-1.5 flex-1"
+                                    className="grid gap-1.5 flex-1 cursor-pointer"
                                   >
                                     <span className="font-semibold">
                                       {address?.name}
@@ -277,13 +278,15 @@ const CartPage = () => {
                                 </div>
                               ))}
                             </RadioGroup>
-                            <Button variant="outline" className="w-full mt-4">
-                              Add New Address
-                            </Button>
-                          </CardContent>
-                        </Card>
-                      </div>
-                    )}
+                          ) : (
+                            <p className="text-sm text-gray-500 mb-4">
+                              No saved addresses yet.
+                            </p>
+                          )}
+                          <AddAddressDialog onAddressAdded={fetchAddresses} />
+                        </CardContent>
+                      </Card>
+                    </div>
                   </div>
                 </div>
                 {/* Order summary for mobile view */}

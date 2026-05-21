@@ -9,22 +9,22 @@ import { GitCompareArrows, Headset, ShieldCheck, Truck } from "lucide-react";
 const extraData = [
   {
     title: "Free Delivery",
-    description: "Free shipping over $100",
+    description: "Free shipping on orders over $100",
     icon: <Truck size={45} />,
   },
   {
-    title: "Free Return",
-    description: "Free shipping over $100",
+    title: "Free Returns",
+    description: "Hassle-free returns within 30 days",
     icon: <GitCompareArrows size={45} />,
   },
   {
     title: "Customer Support",
-    description: "Friendly 27/7 customer support",
+    description: "Friendly 24/7 customer support",
     icon: <Headset size={45} />,
   },
   {
-    title: "Money Back guarantee",
-    description: "Quality checked by our team",
+    title: "Money Back Guarantee",
+    description: "100% satisfaction guaranteed",
     icon: <ShieldCheck size={45} />,
   },
 ];

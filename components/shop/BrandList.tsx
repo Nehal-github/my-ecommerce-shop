@@ -18,7 +18,10 @@ const BrandList = ({ brands, selectedBrand, setSelectedBrand }: Props) => {
         {brands?.map((brand) => (
           <div
             key={brand?._id}
-            onClick={() => setSelectedBrand(brand?.slug?.current as string)}
+            onClick={() => {
+              const slug = brand?.slug?.current as string;
+              setSelectedBrand(selectedBrand === slug ? null : slug);
+            }}
             className="flex items-center space-x-2 hover:cursor-pointer"
           >
             <RadioGroupItem

@@ -14,17 +14,17 @@ export const quickLinksData = [
   { title: "Help", href: "/help" },
 ];
 export const categoriesData = [
-  { title: "Mobiles", href: "mobiles" },
-  { title: "Appliances", href: "appliances" },
   { title: "Smartphones", href: "smartphones" },
-  { title: "Air Conditioners", href: "air-conditioners" },
-  { title: "Washing Machine", href: "washing-machine" },
-  { title: "Kitchen Appliances", href: "kitchen-appliances" },
-  { title: "gadget accessories", href: "gadget-accessories" },
+  { title: "Laptops & Computers", href: "laptops-computers" },
+  { title: "Audio & Headphones", href: "audio-headphones" },
+  { title: "Gaming", href: "gaming" },
+  { title: "Smart Home", href: "smart-home" },
+  { title: "Cameras", href: "cameras" },
+  { title: "Accessories & Wearables", href: "accessories-wearables" },
+  { title: "Home Appliances", href: "home-appliances" },
 ];
 export const productType = [
-  { title: "Gadget", value: "gadget" },
+  { title: "Gadgets", value: "gadget" },
   { title: "Appliances", value: "appliances" },
-  { title: "Refrigerators", value: "refrigerators" },
   { title: "Others", value: "others" },
 ];

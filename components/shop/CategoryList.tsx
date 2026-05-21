@@ -22,7 +22,8 @@ const CategoryList = ({
         {categories?.map((category) => (
           <div
             onClick={() => {
-              setSelectedCategory(category?.slug?.current as string);
+              const slug = category?.slug?.current as string;
+              setSelectedCategory(selectedCategory === slug ? null : slug);
             }}
             key={category?._id}
             className="flex items-center space-x-2 hover:cursor-pointer"

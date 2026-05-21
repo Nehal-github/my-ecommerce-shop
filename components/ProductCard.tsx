@@ -64,7 +64,7 @@ const ProductCard = ({ product }: { product: Product }) => {
               />
             ))}
           </div>
-          <p className="text-lightText text-xs tracking-wide">5 Reviews</p>
+          <p className="text-lightText text-xs tracking-wide">No reviews yet</p>
         </div>
 
         <div className="flex items-center gap-2.5">
